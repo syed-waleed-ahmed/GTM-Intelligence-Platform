@@ -11,7 +11,7 @@ sc = out_dir / "signals_classified.csv"
 cc = out_dir / "category_counts.csv"
 
 if not sc.exists():
-    raise SystemExit("signals_classified.csv not found. Run GTM_Intel_Task2.py first.")
+    raise SystemExit("signals_classified.csv not found. Run GTM_Intel.py first.")
 
 cat_top = ""
 if cc.exists():

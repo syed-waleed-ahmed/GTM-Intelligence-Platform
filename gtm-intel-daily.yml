@@ -18,7 +18,7 @@ jobs:
       - name: Collect signals
         run: python fetch_signals.py
       - name: Classify and summarize
-        run: python GTM_Intel_Task2.py
+        run: python GTM_Intel.py
       - name: Upload outputs
         uses: actions/upload-artifact@v4
         with:

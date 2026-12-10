@@ -48,3 +48,7 @@ Change the keywords and feed URLs in [`sources.yml`](sources.yml), the theme key
 ## Stack
 
 Python · pandas · feedparser · PyYAML · Requests · GitHub Actions · Slack webhooks
+
+## License
+
+Released under the [MIT License](LICENSE).

@@ -43,7 +43,7 @@ python slack_digest.py
 
 ## Track a different company
 
-Change the company name, keywords and feed URLs in [`sources.yml`](sources.yml), the theme keywords in [`category_rules.json`](category_rules.json), and the profile in [`icp_profile.json`](icp_profile.json). The recommendation text for each theme is in the `hints` dictionary in [`GTM_Intel.py`](GTM_Intel.py).
+Change the keywords and feed URLs in [`sources.yml`](sources.yml), the theme keywords in [`category_rules.json`](category_rules.json), and the company name and profile in [`icp_profile.json`](icp_profile.json). The summary title takes the company name from the `company` field of `icp_profile.json`; the `company` field in `sources.yml` is not read by the scripts. The recommendation text for each theme is in the `hints` dictionary in [`GTM_Intel.py`](GTM_Intel.py), and the Slack message header (`GTM Intel — Revolut (daily)`) is hardcoded in [`slack_digest.py`](slack_digest.py).
 
 ## Stack
 

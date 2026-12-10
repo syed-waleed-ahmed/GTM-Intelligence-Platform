@@ -1,4 +1,4 @@
-name: GTM Intel — Daily (Revolut)
+name: GTM Intel — Daily
 
 on:
   schedule:

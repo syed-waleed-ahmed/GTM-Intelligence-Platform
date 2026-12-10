@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Byte-compile scripts
+        run: python -m py_compile *.py tests/*.py
+
+      # fetch_signals.py needs Google News, so it is imported (which checks its
+      # dependencies and sources.yml) but never run.
+      - name: Import fetch_signals and parse sources.yml
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import yaml
+          import fetch_signals  # noqa: F401  (main() is not called)
+
+          cfg = yaml.safe_load(Path("sources.yml").read_text(encoding="utf-8"))
+          assert cfg.get("feeds"), "sources.yml lists no feeds"
+          assert cfg.get("keywords", {}).get("include"), "sources.yml has no include keywords"
+          print("sources.yml OK:", len(cfg["feeds"]), "feeds")
+          EOF
+
+      - name: Classify the committed signals offline
+        run: |
+          rm -rf out
+          python GTM_Intel.py
+
+      - name: Check the outputs
+        run: |
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+          import pandas as pd
+
+          out = Path("out")
+          for f in ["signals_classified.csv", "category_counts.csv", "summary.md"]:
+              assert (out / f).is_file() and (out / f).stat().st_size > 0, f"missing or empty out/{f}"
+
+          signals = pd.read_csv("signals_template.csv")
+          classified = pd.read_csv(out / "signals_classified.csv")
+          assert len(classified) == len(signals) > 0, "row count changed during classification"
+          assert classified["categories"].notna().all(), "unclassified rows"
+
+          counts = pd.read_csv(out / "category_counts.csv")
+          assert list(counts.columns) == ["category", "count"] and len(counts) > 0
+
+          company = json.loads(Path("icp_profile.json").read_text(encoding="utf-8"))["company"]
+          first = (out / "summary.md").read_text(encoding="utf-8").splitlines()[0]
+          assert first == f"# GTM Intel Summary — {company}", first
+          print(f"{len(classified)} signals classified into {len(counts)} categories")
+          EOF
+
+      # Runs slack_digest.py with requests.post stubbed out: no webhook is called.
+      - name: Build the Slack digest without sending it
+        run: python tests/check_slack_digest.py

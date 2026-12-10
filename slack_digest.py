@@ -1,4 +1,4 @@
-import os, pandas as pd
+import os, json, re, pandas as pd
 from pathlib import Path
 import requests
 
@@ -18,8 +18,14 @@ if cc.exists():
     cat_df = pd.read_csv(cc).sort_values("count", ascending=False).head(3)
     cat_top = ", ".join([f"{r['category']} ({r['count']})" for _, r in cat_df.iterrows()])
 
+# Company name from icp_profile.json, the same field GTM_Intel.py puts in the summary
+# title, minus a trailing qualifier in parentheses: "Revolut (Global)" -> "Revolut".
+with open("icp_profile.json", "r", encoding="utf-8") as f:
+    company = str(json.load(f).get("company", "Target"))
+company = re.sub(r"\s*\([^()]*\)\s*$", "", company) or company
+
 df = pd.read_csv(sc).head(3)
-lines = [":newspaper: *GTM Intel — Revolut (daily)*"]
+lines = [f":newspaper: *GTM Intel — {company} (daily)*"]
 if cat_top:
     lines.append(f"_Top categories:_ {cat_top}")
 for _, r in df.iterrows():

@@ -1,5 +1,10 @@
 # GTM Intelligence Platform
 
+[![CI](https://github.com/syed-waleed-ahmed/GTM-Intelligence-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/syed-waleed-ahmed/GTM-Intelligence-Platform/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/syed-waleed-ahmed/GTM-Intelligence-Platform?sort=semver)](https://github.com/syed-waleed-ahmed/GTM-Intelligence-Platform/releases/latest)
+[![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A lightweight go-to-market intelligence pipeline for one company, configured here for **Revolut**. It collects recent news from Google News, classifies each item into GTM themes such as Product, Funding, Partnerships or Regulatory/Risk, and writes a short summary with a GTM recommendation for each theme. It can also post a daily digest to Slack.
 
 ## How it works

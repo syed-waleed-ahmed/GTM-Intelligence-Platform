@@ -1,0 +1,11 @@
+# Local virtual environment and Python caches
+.venv/
+__pycache__/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# graphify knowledge graph (generated locally)
+graphify-out/

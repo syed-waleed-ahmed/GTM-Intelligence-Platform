@@ -12,7 +12,7 @@ Python scripts (pandas, feedparser, PyYAML, requests), run from the repository r
 ## Environment
 
 ```bash
-uv venv --seed --python 3.11 .venv
+uv venv --seed --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 ```
 
@@ -28,7 +28,7 @@ Run from the repository root; every script uses relative paths.
 ```
 
 `slack_digest.py` posts to a real webhook and needs `SLACK_WEBHOOK_URL`; do not run it unless asked. CI (Ubuntu,
-Python 3.11) runs the compile check, imports `fetch_signals` and parses `sources.yml`, deletes `out/` and reruns
+Python 3.12) runs the compile check, imports `fetch_signals` and parses `sources.yml`, deletes `out/` and reruns
 `GTM_Intel.py` on the committed `signals_template.csv`, asserts on the outputs, then runs the digest check. It never
 fetches the network. There is no linter, formatter or pytest suite; `tests/check_slack_digest.py` is a plain script.
 
